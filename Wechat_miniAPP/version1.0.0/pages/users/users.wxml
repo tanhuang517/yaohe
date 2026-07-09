@@ -1,0 +1,149 @@
+<view class="container">
+  <view class="update-tip" wx:if="{{updateTip}}">{{updateTip}}</view>
+  
+  <view class="global-alert" wx:if="{{hasPendingUsers}}">
+    <view class="alert-icon">🔔</view>
+    <view class="alert-content">
+      <text class="alert-title">有用户需要服药！</text>
+      <text class="alert-desc">{{pendingUsersCount}} 位用户待服药</text>
+    </view>
+  </view>
+  
+  <view class="header">
+    <text class="title">用户服药计划</text>
+    <text class="subtitle">共 {{users.length}} 位用户</text>
+  </view>
+
+  <view class="users-list">
+    <view wx:for="{{users}}" wx:key="user_id" class="user-card {{item.pending ? 'has-alert' : ''}}">
+      <view class="medicine-alert" wx:if="{{item.pending}}">
+        <view class="alert-badge">
+          <text class="badge-icon">⚠️</text>
+          <text class="badge-text">待服药</text>
+        </view>
+        <view class="alert-medicines">
+          <text class="alert-title">请按时服用以下药品：</text>
+          <view wx:for="{{item.medicines}}" wx:key="name" wx:for-item="med" class="alert-medicine-item">
+            <text class="alert-med-name">{{med.name}}</text>
+            <text class="alert-med-time">{{med.time.join('、')}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="user-header">
+        <view class="user-icon {{item.pending ? 'alert-icon-bg' : ''}}">
+          <text class="icon-text">{{item.user_id.charAt(item.user_id.length - 1)}}</text>
+        </view>
+        <view class="user-info">
+          <text class="user-name">{{item.user_id}}</text>
+          <text class="medicine-count">{{item.medicines.length}} 种药品</text>
+          <text class="pending-status" wx:if="{{item.pending}}">待服药</text>
+        </view>
+      </view>
+      
+      <view class="medicines-section">
+        <view wx:for="{{item.medicines}}" wx:key="name" wx:for-item="medicine" class="medicine-item">
+          <view class="medicine-header">
+            <text class="medicine-name">{{medicine.name}}</text>
+            <text class="quantity">每次 {{medicine.quantity}} 粒</text>
+          </view>
+          <view class="medicine-time">
+            <text class="time-label">服药时间:</text>
+            <view class="time-tags">
+              <text wx:for="{{medicine.time}}" wx:key="*this" class="time-tag">{{item}}</text>
+            </view>
+          </view>
+          <!-- 删除按钮 -->
+          <view class="medicine-actions">
+            <text class="delete-btn"
+              data-user-id="{{item.user_id}}"
+              data-medicine-name="{{medicine.name}}"
+              bindtap="onDeleteMedicine">删除此计划</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{users.length === 0}}" class="empty-state">
+      <text class="empty-icon">👤</text>
+      <text class="empty-text">暂无用户数据</text>
+    </view>
+  </view>
+
+  <view class="footer">
+    <button class="add-plan-btn" bindtap="onAddPlan">添加服药计划</button>
+    <button class="back-btn" bindtap="goBack">返回首页</button>
+  </view>
+</view>
+
+<!-- 添加服药计划弹窗 -->
+<view class="form-overlay" wx:if="{{showAddForm}}" bindtap="onCancelAdd">
+  <view class="form-panel" catchtap="noop">
+    <view class="form-header">
+      <text class="form-title">添加服药计划</text>
+      <text class="form-close" bindtap="onCancelAdd">✕</text>
+    </view>
+
+    <scroll-view class="form-body" scroll-y="true">
+
+      <!-- 选择用户 -->
+      <view class="form-section">
+        <text class="section-label">选择用户</text>
+        <view class="option-grid user-grid">
+          <view 
+            wx:for="{{planUsers}}" wx:key="user_id" wx:for-index="idx"
+            class="option-item {{selectedUserId === idx ? 'selected' : ''}}"
+            data-index="{{idx}}" bindtap="onSelectUser"
+          >
+            <text class="option-text">{{item.user_id}}</text>
+          </view>
+        </view>
+        <view wx:if="{{planUsers.length === 0}}" class="form-empty-hint">暂无注册用户</view>
+      </view>
+
+      <!-- 选择药品 -->
+      <view class="form-section">
+        <text class="section-label">选择药品</text>
+        <view class="option-grid medicine-grid">
+          <view 
+            wx:for="{{planMedicines}}" wx:key="*this" wx:for-index="idx"
+            class="option-item {{selectedMedicineIdx === idx ? 'selected' : ''}}"
+            data-index="{{idx}}" bindtap="onSelectMedicine"
+          >
+            <text class="option-text">{{item}}</text>
+          </view>
+        </view>
+        <view wx:if="{{planMedicines.length === 0}}" class="form-empty-hint">暂无可用药品</view>
+      </view>
+
+      <!-- 选择服药时间（整点） -->
+      <view class="form-section">
+        <text class="section-label">服药时间（可多选，仅整点）</text>
+        <view class="option-grid time-grid">
+          <view 
+            wx:for="{{timeOptions}}" wx:key="value" wx:for-index="idx"
+            class="time-option {{item.selected ? 'selected' : ''}}"
+            data-index="{{idx}}" bindtap="onToggleTime"
+          >
+            <text>{{item.value}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 每次用量 -->
+      <view class="form-section">
+        <text class="section-label">每次用量（粒）</text>
+        <view class="quantity-control">
+          <view class="qty-btn" bindtap="onQuantityMinus">−</view>
+          <text class="qty-value">{{quantity}}</text>
+          <view class="qty-btn" bindtap="onQuantityPlus">+</view>
+        </view>
+      </view>
+
+    </scroll-view>
+
+    <view class="form-footer">
+      <button class="form-submit-btn" bindtap="onSubmitPlan">提交服药计划</button>
+    </view>
+  </view>
+</view>

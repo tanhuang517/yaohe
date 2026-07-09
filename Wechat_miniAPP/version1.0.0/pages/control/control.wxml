@@ -1,0 +1,74 @@
+<view class="container">
+  <view class="header">
+    <text class="title">服药信息日志</text>
+    <view class="connection-status {{isConnected ? 'connected' : 'disconnected'}}">
+      <view class="status-dot"></view>
+      <text>{{isConnected ? '已连接' : '未连接'}}</text>
+    </view>
+  </view>
+
+  <!-- 标签切换 -->
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{activeTab === 'plan' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="plan"
+    >
+      <text>服药计划</text>
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'miss' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="miss"
+    >
+      <text>遗漏记录</text>
+      <view class="badge" wx:if="{{missCount > 0}}">{{missCount}}</view>
+    </view>
+  </view>
+
+  <!-- 服药计划列表 -->
+  <view class="content" wx:if="{{activeTab === 'plan'}}">
+    <scroll-view scroll-y="true" class="log-list">
+      <view wx:for="{{userPlanList}}" wx:key="index" class="log-card plan-card">
+        <view class="card-header">
+          <text class="card-user">{{item.user}}</text>
+          <text class="card-time">计划 {{item.time}}</text>
+        </view>
+        <view class="card-body">
+          <text class="card-medicine">{{item.medicine}}</text>
+          <text class="card-dosage" wx:if="{{item.dosage}}">剂量: {{item.dosage}}</text>
+        </view>
+        <view class="card-footer" wx:if="{{item.usage}}">
+          <text class="card-usage">用法: {{item.usage}}</text>
+        </view>
+      </view>
+      <view wx:if="{{userPlanList.length === 0}}" class="empty-state">
+        <text class="empty-icon">📋</text>
+        <text>暂无服药计划</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 遗漏记录列表 -->
+  <view class="content" wx:if="{{activeTab === 'miss'}}">
+    <scroll-view scroll-y="true" class="log-list">
+      <view wx:for="{{missList}}" wx:key="index" class="log-card miss-card">
+        <view class="card-header">
+          <text class="card-user miss-user">{{item.user}}</text>
+          <text class="card-time miss-time">{{item.time}}</text>
+        </view>
+        <view class="card-body">
+          <text class="card-medicine">{{item.medicine}}</text>
+        </view>
+        <view class="card-footer">
+          <text class="card-plan">计划 {{item.planTime}}</text>
+          <text class="card-reason">{{item.reason}}</text>
+        </view>
+      </view>
+      <view wx:if="{{missList.length === 0}}" class="empty-state">
+        <text class="empty-icon">✅</text>
+        <text>暂无遗漏记录</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>

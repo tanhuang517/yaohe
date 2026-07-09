@@ -1,0 +1,105 @@
+<view class="container">
+  <view wx:if="{{medicine}}" class="content">
+    <view class="medicine-header">
+      <view class="bin-badge">药格 {{binId}}</view>
+      <text class="medicine-name">{{medicine.name}}</text>
+    </view>
+
+    <view class="section">
+      <view class="section-title">
+        <text class="title-icon">📋</text>
+        <text>基本信息</text>
+      </view>
+      <view class="info-grid">
+        <view class="info-item">
+          <text class="info-label">剂量</text>
+          <text class="info-value">{{medicine.dosage}} 片/次</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">药格编号</text>
+          <text class="info-value">#{{binId}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section" wx:if="{{medicine.time && medicine.time.length > 0}}">
+      <view class="section-title">
+        <text class="title-icon">⏰</text>
+        <text>服用时间</text>
+      </view>
+      <view class="time-list">
+        <view wx:for="{{medicine.time}}" wx:key="*this" class="time-item">
+          <view class="time-circle"></view>
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">
+        <text class="title-icon">💊</text>
+        <text>用法</text>
+      </view>
+      <view class="description-box">
+        <text>{{medicine.usage || '未提供'}}</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">
+        <text class="title-icon">✨</text>
+        <text>适应症/疗效</text>
+      </view>
+      <view class="description-box">
+        <text>{{medicine.efficacy || '未提供'}}</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">
+        <text class="title-icon">⚠️</text>
+        <text>副作用</text>
+      </view>
+      <view class="description-box warning">
+        <text>{{medicine.side_effects || '未提供'}}</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">
+        <text class="title-icon">🚫</text>
+        <text>禁忌</text>
+      </view>
+      <view class="description-box danger">
+        <text>{{medicine.contraindications || '未提供'}}</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">
+        <text class="title-icon">📝</text>
+        <text>注意事项</text>
+      </view>
+      <view class="warning-list">
+        <view class="warning-item">
+          <text class="warning-dot">•</text>
+          <text>请遵医嘱服用</text>
+        </view>
+        <view class="warning-item">
+          <text class="warning-dot">•</text>
+          <text>服用前请仔细阅读说明书</text>
+        </view>
+        <view class="warning-item">
+          <text class="warning-dot">•</text>
+          <text>如有不适请及时就医</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-state">
+    <text class="empty-icon">📦</text>
+    <text class="empty-title">空药格</text>
+    <text class="empty-desc">该药格尚未存放药品</text>
+  </view>
+</view>

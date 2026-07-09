@@ -1,0 +1,42 @@
+<view class="container">
+  <view class="update-tip" wx:if="{{updateTip}}">{{updateTip}}</view>
+  
+  <view class="header">
+    <text class="title">智能药盒</text>
+    <text class="subtitle">共 {{medicineList.length}} 个药格</text>
+  </view>
+
+  <view class="medicine-grid">
+    <view 
+      class="medicine-bin {{item.medicine ? 'has-medicine' : 'empty'}}"
+      wx:for="{{medicineList}}" 
+      wx:key="bin_id"
+      bindtap="goToDetail"
+      data-bin-id="{{item.bin_id}}"
+    >
+      <view class="bin-number">{{item.bin_id}}</view>
+      <view class="bin-content">
+        <view wx:if="{{item.medicine}}" class="medicine-info">
+          <text class="medicine-name">{{item.medicine.name}}</text>
+          <text class="medicine-usage">{{item.medicine.usage || '未提供用法'}}</text>
+          <view wx:if="{{item.medicine.time && item.medicine.time.length > 0}}" class="medicine-time">
+            <text class="time-label">服用时间:</text>
+            <view class="time-tags">
+              <text wx:for="{{item.medicine.time}}" wx:key="*this" class="time-tag">{{item}}</text>
+            </view>
+          </view>
+          <view class="medicine-dosage">剂量: {{item.medicine.dosage}} 片</view>
+        </view>
+        <view wx:else class="empty-hint">
+          <text class="empty-icon">+</text>
+          <text class="empty-text">空药格</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer">
+    <button class="control-btn" bindtap="goToUsers">用户服药计划</button>
+    <button class="control-btn" bindtap="goToControl">服药信息日志</button>
+  </view>
+</view>

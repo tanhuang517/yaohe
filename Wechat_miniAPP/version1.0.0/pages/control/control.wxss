@@ -1,0 +1,209 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  padding: 20rpx;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 0 20rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+.connection-status {
+  display: flex;
+  align-items: center;
+  padding: 10rpx 20rpx;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+}
+
+.connection-status.connected {
+  background: #c8e6c9;
+  color: #2e7d32;
+}
+
+.connection-status.disconnected {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.status-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  margin-right: 10rpx;
+}
+
+.connected .status-dot {
+  background: #4caf50;
+}
+
+.disconnected .status-dot {
+  background: #ef5350;
+}
+
+/* 标签栏 */
+.tab-bar {
+  display: flex;
+  background: white;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.06);
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  position: relative;
+  transition: all 0.3s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tab-item.active {
+  color: #2e7d32;
+  font-weight: bold;
+  background: #e8f5e9;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  height: 4rpx;
+  background: #4caf50;
+  border-radius: 2rpx;
+}
+
+.badge {
+  background: #ef5350;
+  color: white;
+  font-size: 22rpx;
+  min-width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  text-align: center;
+  border-radius: 18rpx;
+  margin-left: 8rpx;
+  padding: 0 8rpx;
+}
+
+/* 日志列表 */
+.content {
+  flex: 1;
+}
+
+.log-list {
+  height: calc(100vh - 280rpx);
+}
+
+/* 卡片 */
+.log-card {
+  background: white;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  border-left: 6rpx solid #4caf50;
+}
+
+.miss-card {
+  border-left-color: #ef5350;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.card-user {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.miss-user {
+  color: #c62828;
+}
+
+.card-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.miss-time {
+  color: #ef5350;
+}
+
+.card-body {
+  display: flex;
+  align-items: baseline;
+  gap: 16rpx;
+  margin-bottom: 8rpx;
+}
+
+.card-medicine {
+  font-size: 28rpx;
+  color: #555;
+}
+
+.card-dosage {
+  font-size: 24rpx;
+  color: #888;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8rpx;
+}
+
+.card-usage {
+  font-size: 24rpx;
+  color: #888;
+}
+
+.card-plan {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.card-reason {
+  font-size: 24rpx;
+  color: #ef5350;
+  font-weight: bold;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}

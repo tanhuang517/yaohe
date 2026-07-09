@@ -1,0 +1,72 @@
+{
+    "users": [
+        {
+            "user_id": "邱先生",
+            "medicines": [
+                {
+                    "name": "布洛芬缓释胶囊",
+                    "time": [
+                        "08:00",
+                        "11:00"
+                    ],
+                    "quantity": 1
+                },
+                {
+                    "name": "阿莫西林胶囊",
+                    "time": [
+                        "22:00"
+                    ],
+                    "quantity": 1
+                },
+                {
+                    "name": "正清风痛宁缓释片",
+                    "time": [
+                        "00:00",
+                        "04:00"
+                    ],
+                    "quantity": 1
+                }
+            ],
+            "pending": false,
+            "done_date": "2026-07-07",
+            "done_today": [
+                "正清风痛宁缓释片|21:00",
+                "阿莫西林胶囊|21:00"
+            ]
+        },
+        {
+            "user_id": "韩先生",
+            "medicines": [
+                {
+                    "name": "阿莫西林胶囊",
+                    "time": [
+                        "22:00"
+                    ],
+                    "quantity": 1
+                }
+            ],
+            "pending": false
+        },
+        {
+            "user_id": "孙先生",
+            "medicines": [
+                {
+                    "name": "阿莫西林胶囊",
+                    "time": [
+                        "11:00"
+                    ],
+                    "quantity": 1
+                },
+                {
+                    "name": "正清风痛宁缓释片",
+                    "time": [
+                        "00:00",
+                        "01:00"
+                    ],
+                    "quantity": 1
+                }
+            ],
+            "pending": false
+        }
+    ]
+}
